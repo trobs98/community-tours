@@ -6,26 +6,26 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "community-tours": {
+    "frontend": {
       "projectType": "application",
       "schematics": {},
-      "root": "",
-      "sourceRoot": "src",
+      "root": "apps/frontend",
+      "sourceRoot": "apps/frontend/src",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "browser": "src/main.ts",
-            "tsConfig": "tsconfig.app.json",
+            "browser": "apps/frontend/src/main.ts",
+            "tsConfig": "apps/frontend/tsconfig.app.json",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "apps/frontend/public"
               }
             ],
             "styles": [
-              "src/styles.css"
+              "apps/frontend/src/styles.css"
             ]
           },
           "configurations": {
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "community-tours:build:production"
+              "buildTarget": "frontend:build:production"
             },
             "development": {
-              "buildTarget": "community-tours:build:development"
+              "buildTarget": "frontend:build:development"
             }
           },
           "defaultConfiguration": "development"

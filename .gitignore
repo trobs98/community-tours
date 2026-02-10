@@ -1,13 +1,15 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
 # Compiled output
 /dist
+/apps/*/dist
+/apps/*/out-tsc
+/libs/*/dist
 /tmp
-/out-tsc
 /bazel-out
 
 # Node
 /node_modules
+/apps/*/node_modules
+/libs/*/node_modules
 npm-debug.log
 yarn-error.log
 
@@ -42,3 +44,7 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Backend logs (optional)
+apps/backend/*.log
+apps/backend/logs/

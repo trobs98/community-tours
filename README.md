@@ -1,59 +1,124 @@
 # CommunityTours
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.3.
+CommunityTours is a monorepo containing an Angular frontend, a Node.js backend, and shared libraries.
 
-## Development server
+## Folder Structure
 
-To start a local development server, run:
-
-```bash
-ng serve
+```
+apps/
+├─ frontend/          ← Angular web application
+│  ├─ src/           ← Angular source code
+│  └─ public/        ← Public assets for frontend
+└─ backend/           ← Node.js backend application
+   └─ src/           ← Backend TypeScript source code
+libs/                 ← Shared libraries for frontend & backend
+├─ types/            ← Shared TypeScript types/interfaces
+├─ utils/            ← Utility functions (helpers, formatters)
+└─ constants/        ← Shared constants/enums
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting Started
 
-## Code scaffolding
+### Install Dependencies
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+From the root folder:
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Development Servers
+
+**Frontend (Angular):**
 
 ```bash
-ng generate --help
+npm run frontend
+```
+
+- Runs on `http://localhost:4200`
+- Hot reloads on file changes
+
+**Backend (Node.js/Express):**
+
+```bash
+npm run backend
+```
+
+- Runs on `http://localhost:3000`
+- Uses nodemon for automatic restart on changes
+
+**Run both concurrently:**
+
+```bash
+npm start
 ```
 
 ## Building
 
-To build the project run:
+**Frontend:**
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Outputs to `apps/frontend/dist/`
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+**Backend:**
 
 ```bash
-ng test
+cd apps/backend
+npm run build
 ```
 
-## Running end-to-end tests
+Outputs to `apps/backend/dist/`
 
-For end-to-end (e2e) testing, run:
+## Testing
+
+**Frontend unit tests** ([Vitest](https://vitest.dev/)):
+
+```bash
+npm test
+```
+
+**Backend tests** (if implemented):
+
+```bash
+cd apps/backend
+npm test
+```
+
+**End-to-end tests:**
 
 ```bash
 ng e2e
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Note: Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## Code Scaffolding
+
+Angular CLI includes powerful code scaffolding tools. To generate a new component:
+
+```bash
+ng generate component component-name
+```
+
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`):
+
+```bash
+ng generate --help
+```
+
+## Shared Libraries
+
+The `libs/` folder contains shared code that can be imported into both frontend and backend:
+
+- **types** – Shared TypeScript interfaces and types
+- **utils** – Utility functions (formatting, validation, etc.)
+- **constants** – Shared constants and enums
 
 ## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli)
+- [Node.js](https://nodejs.org/)
+- [Express.js](https://expressjs.com/)
